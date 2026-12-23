@@ -1,5 +1,6 @@
 # jobhunt
-
+.\.venv\Scripts\Activate.ps1
+python -m jobhunt run --send
 A personal job-search agent. It reads public ATS APIs every morning, throws away
 the ~99% that don't fit you, scores what's left against your resume, drafts an
 application kit for the best few, and emails you a digest.
@@ -66,6 +67,7 @@ careers board:
 | `boards.greenhouse.io/stripe` | `greenhouse` | `stripe` |
 | `jobs.lever.co/netlify` | `lever` | `netlify` |
 | `jobs.ashbyhq.com/ramp` | `ashby` | `ramp` |
+| `tenant.wd5.myworkdayjobs.com/SiteName` | `workday` | full board URL |
 
 The shipped list is **examples** — verify each before trusting the output.
 Companies migrate between ATS vendors and slugs go dead. A dead slug prints an
@@ -75,8 +77,7 @@ counts on stdout: a board reporting 0 every day is a slug that needs fixing.
 Start with 10–15 companies. A list of 200 is mostly noise.
 
 **No LinkedIn or Naukri.** Neither has a public API and scraping them violates
-their terms of service. The three ATS endpoints above are documented, unauthenticated,
-and intended to be read.
+their terms of service. These public ATS endpoints are unauthenticated and intended to be read.
 
 ### 2. Tune the filters
 

@@ -23,7 +23,9 @@ from jobhunt.prefilter import prefilter
 
 CONFIG = yaml.safe_load((Path(__file__).resolve().parent.parent / "config.yaml")
                         .read_text(encoding="utf-8"))
-FILTERS = CONFIG["filters"]
+# Mock jobs use a fixed region; keep that test fixture independent of the
+# location-neutral example config shipped for users.
+FILTERS = dict(CONFIG["filters"], locations=["India", "Bangalore", "Bengaluru"])
 
 
 # ------------------------------------------------------------- strip_html ---
